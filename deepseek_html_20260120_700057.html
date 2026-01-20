@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electron Configuration Tool</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-atom"></i> Electron Configuration Tool</h1>
+            <p class="subtitle">Visualize and understand electron configurations of elements</p>
+        </header>
+
+        <div class="main-content">
+            <div class="input-section">
+                <div class="input-group">
+                    <label for="element-input"><i class="fas fa-search"></i> Enter Element:</label>
+                    <div class="input-with-button">
+                        <input type="text" id="element-input" placeholder="Element name, symbol, or atomic number">
+                        <button id="search-btn">Configure</button>
+                    </div>
+                    <div class="examples">
+                        <span>Examples:</span>
+                        <button class="example-btn" data-element="Na">Sodium (Na)</button>
+                        <button class="example-btn" data-element="Fe">Iron (Fe)</button>
+                        <button class="example-btn" data-element="Ag">Silver (Ag)</button>
+                        <button class="example-btn" data-element="U">Uranium (U)</button>
+                    </div>
+                </div>
+
+                <div class="element-info" id="element-info">
+                    <div class="placeholder">
+                        <i class="fas fa-info-circle"></i>
+                        <p>Enter an element to see its electron configuration</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-section">
+                <div class="results-header">
+                    <h2><i class="fas fa-code"></i> Electron Configuration</h2>
+                    <div class="notation-toggle">
+                        <button class="notation-btn active" data-notation="full">Full Notation</button>
+                        <button class="notation-btn" data-notation="noble">Noble Gas Notation</button>
+                        <button class="notation-btn" data-notation="orbital">Orbital Diagram</button>
+                    </div>
+                </div>
+
+                <div class="configuration-display" id="configuration-display">
+                    <div class="placeholder">
+                        <i class="fas fa-sliders-h"></i>
+                        <p>Configuration will appear here</p>
+                    </div>
+                </div>
+
+                <div class="orbital-visualization" id="orbital-visualization">
+                    <h3><i class="fas fa-layer-group"></i> Orbital Filling Diagram</h3>
+                    <div class="placeholder">
+                        <i class="fas fa-project-diagram"></i>
+                        <p>Orbital diagram will appear here</p>
+                    </div>
+                </div>
+
+                <div class="shell-diagram" id="shell-diagram">
+                    <h3><i class="fas fa-bullseye"></i> Electron Shells</h3>
+                    <div class="placeholder">
+                        <i class="fas fa-circle-notch"></i>
+                        <p>Shell diagram will appear here</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reference-section">
+                <h3><i class="fas fa-book"></i> Reference</h3>
+                <div class="reference-content">
+                    <div class="reference-item">
+                        <h4>Orbital Order</h4>
+                        <div class="orbital-order">
+                            <span class="orbital-tag">1s</span>
+                            <i class="fas fa-arrow-right"></i>
+                            <span class="orbital-tag">2s</span>
+                            <i class="fas fa-arrow-right"></i>
+                            <span class="orbital-tag">2p</span>
+                            <i class="fas fa-arrow-right"></i>
+                            <span class="orbital-tag">3s</span>
+                            <i class="fas fa-arrow-right"></i>
+                            <span class="orbital-tag">3p</span>
+                            <i class="fas fa-arrow-right"></i>
+                            <span class="orbital-tag">4s</span>
+                            <i class="fas fa-arrow-right"></i>
+                            <span class="orbital-tag">3d</span>
+                            <i class="fas fa-arrow-right"></i>
+                            <span class="orbital-tag">4p</span>
+                            <i class="fas fa-arrow-right"></i>
+                            <span class="orbital-tag">5s</span>
+                        </div>
+                        <p class="small-text">Follows Aufbau principle and Madelung rule</p>
+                    </div>
+                    <div class="reference-item">
+                        <h4>Electron Capacity</h4>
+                        <div class="capacity-grid">
+                            <div class="capacity-item">
+                                <span class="orbital-type">s-orbitals</span>
+                                <span class="capacity-value">2 e⁻</span>
+                            </div>
+                            <div class="capacity-item">
+                                <span class="orbital-type">p-orbitals</span>
+                                <span class="capacity-value">6 e⁻</span>
+                            </div>
+                            <div class="capacity-item">
+                                <span class="orbital-type">d-orbitals</span>
+                                <span class="capacity-value">10 e⁻</span>
+                            </div>
+                            <div class="capacity-item">
+                                <span class="orbital-type">f-orbitals</span>
+                                <span class="capacity-value">14 e⁻</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="reference-item">
+                        <h4>Principles & Rules</h4>
+                        <ul class="rules-list">
+                            <li><strong>Aufbau Principle:</strong> Electrons fill lowest energy orbitals first</li>
+                            <li><strong>Pauli Exclusion:</strong> Each orbital holds max 2 electrons with opposite spins</li>
+                            <li><strong>Hund's Rule:</strong> Orbitals are filled singly before pairing</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Electron Configuration Tool • Created for Chemistry Education • 
+                <a href="#" id="reset-btn">Reset</a>
+            </p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
